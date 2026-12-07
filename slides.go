@@ -84,6 +84,12 @@ func (p *Processor) processSlide(ctx context.Context, slide Slide, i int, tempDi
 		if err != nil {
 			sr.Err = fmt.Errorf("slide %d: dash merge: %w", i, err)
 			_ = os.Remove(path) //nolint:errcheck // best-effort cleanup
+			// A rename failure returns (mergedPath, err) with the original
+			// already removed — dropping that path would leak the merged file
+			// in the temp dir, so remove it too.
+			if merged != path {
+				cleanupFile(merged)
+			}
 			return sr, 0
 		}
 		path = merged
