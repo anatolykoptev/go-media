@@ -141,6 +141,12 @@ func (p *Processor) downloadVideo(ctx context.Context, m *Media, url, tempDir st
 	}
 	merged, err := p.mergeDASH(ctx, videoPath, m.AudioURL, audioCap)
 	if err != nil {
+		// A rename failure returns (mergedPath, err) with the original
+		// already removed — dropping that path would leak the merged file
+		// in the temp dir, so remove it too.
+		if merged != videoPath {
+			cleanupFile(merged)
+		}
 		return "", fmt.Errorf("dash merge: %w", err)
 	}
 	return merged, nil
