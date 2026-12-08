@@ -270,10 +270,10 @@ jobs:
       - name: make preflight
         run: make preflight
 
-  # Ungated twin of the `preflight` job's govulncheck: on a docs-only PR `preflight`
-  # is skipped (docs-scope), and a scan must not go with it. Steps are copies of
+  # Twin of the `preflight` job's govulncheck: on a docs-only PR `preflight`
+  # is skipped (docs-scope), and the scan must not go with it. Steps are copies of
   # `preflight`'s checkout / setup-go / Install govulncheck, then the exact
-  # invocation `make preflight` makes (advisory there too: `|| true`).
+  # invocation `make preflight` makes, gating the same way.
   # Not a required check unless the ruleset lists it.
   security-docs:
     name: security scans (docs-only PRs)
@@ -303,4 +303,4 @@ jobs:
             || GOWORK=off go install golang.org/x/vuln/cmd/govulncheck@v1.6.0
 
       - name: govulncheck (as in make preflight)
-        run: GOWORK=off "$(go env GOPATH)/bin/govulncheck" ./... || true
+        run: GOWORK=off "$(go env GOPATH)/bin/govulncheck" ./...
