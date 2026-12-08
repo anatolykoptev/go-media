@@ -36,7 +36,7 @@ preflight: build
 	@GOWORK=off go test -race -coverprofile=coverage.txt ./...
 	@echo "==> govulncheck"
 	@[ -x "$(GOVULNCHECK)" ] || { echo "govulncheck not found; install with: go install golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION)"; exit 1; }
-	@GOWORK=off "$(GOVULNCHECK)" ./... || true
+	@GOWORK=off "$(GOVULNCHECK)" ./...
 
 clean:
 	go clean -cache -testcache
