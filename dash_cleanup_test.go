@@ -42,8 +42,7 @@ func TestProcessSlides_DASHRenameFailureLeavesNoMergedFile(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected a *media.SlideError for the failed slide, got nil")
 	}
-	var se *media.SlideError
-	if !errors.As(err, &se) {
+	if _, ok := errors.AsType[*media.SlideError](err); !ok {
 		t.Fatalf("err = %T, want *media.SlideError", err)
 	}
 	if res == nil || len(res.Slides) != 1 {
